@@ -39,7 +39,14 @@
 \definecolor{textLightGray}		{RGB}{140,140,140}
 
 %Using font Roboto as main font for the document
-\setmainfont{Roboto}
+%Loaded by file name so it works with the TeX "roboto" package, without a system-wide install
+\setmainfont{Roboto}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
 
 \backgroundsetup{
 scale=1,
