@@ -1,0 +1,268 @@
+%!TEX program = xelatex
+%========================================================================================================
+% Professional CV layout, Dutch version (translation of cv-professional.tex).
+% Self-contained: all content is in this file. Compile with XeLaTeX: latexmk cv-professional-nl.tex
+%========================================================================================================
+
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=1.4cm,bottom=1.5cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+
+% --- Colours ---------------------------------------------------------------------------------------
+\definecolor{accent}   {RGB}{031,058,095}   % dark navy
+\definecolor{textgray} {RGB}{090,090,090}
+\definecolor{rulegray} {RGB}{190,190,190}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent,
+            pdftitle={CV Rikkert Lensen}, pdfauthor={Rikkert Lensen}}
+
+% --- Font (Roboto from the TeX "roboto" package) ------------------------------------------------------
+\setmainfont{Roboto}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+
+% --- Layout ----------------------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\titleformat{\section}
+  {\large\bfseries\color{accent}\addfontfeatures{LetterSpace=6}}
+  {}{0pt}{\MakeUppercase}
+  [\vspace{-4pt}{\color{rulegray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+
+% Never leave a section heading alone at the bottom of a page
+\usepackage{needspace}
+\let\oldsection\section
+\renewcommand{\section}{\needspace{7\baselineskip}\oldsection}
+
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, parsep=0pt, topsep=2pt,
+                  label={\textcolor{accent}{\small\textbullet}}}
+
+% --- Entry macros ----------------------------------------------------------------------------------
+% \cventry{title}{dates}{organisation, place}{body (text or itemize)}{tools / keywords}
+\newcommand{\cventry}[5]{%
+  \par\noindent\begin{minipage}{\linewidth}% keeps an entry on one page
+  \textbf{#1}\hfill{\small\color{textgray}#2}\par
+  {\small\itshape\color{textgray}#3}\par
+  \if\relax\detokenize{#4}\relax\else{\small #4}\par\fi
+  \if\relax\detokenize{#5}\relax\else
+    {\small\color{accent}\faTools\enspace}{\small\color{textgray}#5}\par
+  \fi
+  \end{minipage}\par
+  \vspace{7pt}%
+}
+
+% Skills row
+\newcommand{\skill}[2]{\textbf{\color{accent}#1} & #2 \\}
+
+\begin{document}
+
+% === Header =========================================================================================
+\begin{minipage}[c]{0.76\textwidth}
+  {\fontsize{28}{32}\selectfont\bfseries\color{accent}Rikkert Lensen}\par
+  \vspace{4pt}
+  {\large\color{textgray}Mechatronica \& Robotica Engineer}\par
+  \vspace{10pt}
+  \small
+  \renewcommand{\arraystretch}{1.3}%
+  \begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+    \textcolor{accent}{\faPhone}\enspace +31 643219246 &
+    \textcolor{accent}{\faEnvelope}\enspace \href{mailto:rikkertl98@gmail.com}{rikkertl98@gmail.com} \\
+    \textcolor{accent}{\faLinkedin}\enspace \href{https://www.linkedin.com/in/rikkert-lensen/}{linkedin.com/in/rikkert-lensen} &
+    \textcolor{accent}{\faMapMarker*}\enspace 's-Hertogenbosch \\
+    \textcolor{accent}{\faCar}\enspace Rijbewijs B &
+  \end{tabular}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.22\textwidth}
+  \raggedleft
+  % images/pic.png is a 2048x600 px strip; trim (1 px = 1 bp here) keeps only the round photo
+  \includegraphics[height=3.1cm, trim=1520 80 55 47, clip]{images/pic}
+\end{minipage}
+
+
+% === Samenvatting ===================================================================================
+\section{Samenvatting}
+Mechatronica- en robotica-engineer met een bachelor Mechatronica en een master Systems and Control.
+Systeemgericht en pragmatisch, met interesse in de samenwerking tussen software, mechanica en elektronica.
+Werk graag vanuit een breed, multidisciplinair perspectief en verdiep me daarnaast in specifieke
+technische onderwerpen.
+
+\vspace{4pt}
+Ervaring met de volledige projectcyclus: van het in kaart brengen van behoeften en het opstellen van eisen
+tot het ontwikkelen, prototypen en in de praktijk implementeren van robuuste oplossingen. Werk graag samen
+met verschillende engineeringdisciplines aan oplossingen die het systeem als geheel in ogenschouw nemen.
+
+\vspace{4pt}
+Heldere communicator en zelfverzekerde presentator, die zich thuis voelt bij zowel technische als
+niet-technische stakeholders. In staat om de verschillende perspectieven van engineering, business en
+sales te begrijpen en te vertalen naar praktische oplossingen die de projectdoelen halen.
+
+% === Werkervaring ===================================================================================
+\section{Werkervaring}
+
+\cventry{Robotics Engineer}
+        {okt 2024 -- heden}
+        {VDL ETG Projects / VDL CropTeq, Eindhoven}
+        {Ontwikkeling van robotsystemen van concept tot praktische toepassing, in een multidisciplinaire
+         start-upomgeving. Betrokken bij zowel de systeemontwikkeling als specifieke technische vraagstukken
+         in software, mechanica en elektronica.
+         \begin{itemize}
+           \item \textbf{Autonoom mobiel platform:} De PLC- en ROS~2-software ontwikkeld van eerste concept tot
+                 eindproduct. Bijgedragen aan de systeemarchitectuur, het mechanisch en elektrisch ontwerp en de
+                 componentselectie. Verantwoordelijk voor sensorintegratie, testen en iteratieve
+                 verbeteringen tot een betrouwbaar platform, nu in gebruik in meerdere industriële kassen in Nederland.
+           \item \textbf{Autonome bladsnijrobot:} De visual servoing ontwikkeld die met de output van een
+                 AI-bladdetector een SCARA-cobot nauwkeurig naar het snijpunt stuurt in komkommerkassen. Vision,
+                 robot en snijgereedschap geïntegreerd en het systeem in de kas getest.
+           \item \textbf{Naast de technische ontwikkeling:} Bijdragen aan presentaties, klantcontact, planning,
+                 logistiek en sales. Verbindende schakel tussen specialisten en stakeholders, gericht op wat echt
+                 nodig is en zonder over-engineering.
+         \end{itemize}}
+        {ROS~2, Python, C++, Sigmatek PLC}
+
+\cventry{R\&D Robotics Engineer}
+        {dec 2023 -- okt 2024}
+        {Greefa, Tricht}
+        {Dubbele rol binnen de R\&D-afdeling: mechanisch ontwerp en softwareontwikkeling voor fruithandling.
+         \begin{itemize}
+           \item \textbf{Mechanisch ontwerp:} Robotoplossingen voor fruithandling ontworpen en ontwikkeld,
+                 waaronder een kantelende end effector op maat voor een deltarobot. Hiermee kon de robot avocado's
+                 oppakken en plaatsen en hun oriëntatie aanpassen.
+           \item \textbf{Softwareontwikkeling:} Als onderdeel van het R\&D-softwareteam PLC-software ontwikkeld
+                 voor de besturingslogica van een appelverpakkingsmachine. Daarnaast C++-software voor dieptekaarten
+                 uit dispariteitsdata van een eigen stereocamera-opstelling.
+         \end{itemize}}
+        {C++, Lenze PLC, Autodesk Inventor}
+
+\cventry{Python Programmer \textmd{\color{textgray}(bijbaan)}}
+        {mrt 2021 -- dec 2021}
+        {MTA B.V., Helmond}
+        {Een discrete-event-simulatietool ontwikkeld om interne productie- en logistieke processen te optimaliseren.}
+        {Python, Plotly Dash}
+
+\cventry{Cobot-automatiseringsproject \textmd{\color{textgray}(bijbaan)}}
+        {mei 2019 -- feb 2020}
+        {De Ridder THO, Best}
+        {\begin{itemize}
+           \item Het laden en lossen van CNC-freesmachines geautomatiseerd met een Techman-cobot.
+           \item De operator-GUI ontwikkeld en Modbus-communicatie opgezet tussen de cobot en een Mitsubishi PLC.
+           \item Robottrajecten en GUI-interacties geprogrammeerd.
+         \end{itemize}}
+        {PLC, Melsoft GX Works, TMflow}
+
+\cventry{SCADA Engineer \textmd{\color{textgray}(bijbaan)}}
+        {jul 2018 -- aug 2018}
+        {Actemium, Veghel}
+        {Mens-machine-interfaces (HMI) ontworpen voor industriële processen.}
+        {Allen-Bradley PLC, Rockwell Automation}
+
+% === Vaardigheden ===================================================================================
+\section{Vaardigheden}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+  \skill{Programmeren}{C++, Python, ROS~2, Git}
+  \skill{Robotica \& vision}{Autonome mobiele platformen, sensorintegratie, visual servoing, AI-objectdetectie,
+                             3D-stereovision, pointcloudverwerking (PCL, Open3D, OctoMap)}
+  \skill{Industriële automatisering}{PLC (Sigmatek, Allen-Bradley, Lenze, Mitsubishi), SCADA / HMI, Modbus, \mbox{integratie van CANopen-motoren}, ISA-88}
+  \skill{Mechanisch ontwerp}{Autodesk Inventor, Siemens NX, Solidworks}
+  \skill{Soft skills}{Presenteren, een team bij elkaar houden, specialisten en stakeholders verbinden}
+  \skill{Talen}{Nederlands (moedertaal), Engels (vloeiend)}
+\end{tabularx}}
+
+% === Opleiding ======================================================================================
+\section{Opleiding}
+
+\cventry{MSc Systems and Control}
+        {2021 -- 2023}
+        {Technische Universiteit Eindhoven (TU/e), Eindhoven}
+        {Modellering, systeemanalyse en regeltechnisch ontwerp voor complexe hightech systemen.}
+        {}
+
+\cventry{Pre-master Systems and Control}
+        {2020 -- 2021}
+        {Technische Universiteit Eindhoven (TU/e), Eindhoven}
+        {Schakelprogramma in wiskunde, lineaire algebra en systeemdynamica.}
+        {}
+
+\cventry{BSc Mechatronica}
+        {2016 -- 2020}
+        {Fontys Hogescholen, Eindhoven}
+        {Integratie van mechanica, elektrotechniek en software.}
+        {}
+
+% === Onderzoek & stages =============================================================================
+\section{Onderzoek \& Stages}
+
+\cventry{Afstudeeronderzoek -- Point Cloud Registration \textmd{\color{textgray}(cijfer 8/10)}}
+        {dec 2023}
+        {Technische Universiteit Eindhoven (TU/e), Dynamics and Control, in samenwerking met UC San Diego}
+        {\href{https://pure.tue.nl/ws/files/317775689/1624814-the-role-of-semantically-informed-data-association-in-point-cloud-registration.pdf}{\textit{The Role of Semantically Informed Data Association in Point Cloud Registration}}.
+         Semantische keypointfiltering verlaagde de rekenkosten zonder de data-associatie te verslechteren,
+         en een semantische consistentietest verbeterde deze.}
+        {}
+
+\cventry{Onderzoeksstage -- OctoMap Alignment \textmd{\color{textgray}(cijfer 9/10)}}
+        {sep 2022 -- nov 2023}
+        {Existential Robotics Laboratory, University of California San Diego, VS
+         \quad\normalfont\href{https://existentialrobotics.org/}{existentialrobotics.org}}
+        {\begin{itemize}
+           \item Uitlijnen van kaarten voor lokalisatie en mapping in robotica: robuust schatten van de rigide
+                 transformatie tussen niet-uitgelijnde pointcloudkaarten van LiDAR-scanners of RGB-D-camera's.
+           \item Een multi-resolutiemethode geïmplementeerd die een 3D-octree combineert met globale optimalisatie
+                 op basis van graduated non-convexity, waarbij onjuist gekoppelde keypointparen robuust worden verworpen.
+         \end{itemize}}
+        {C++, ROS, Open3D, OctoMap}
+
+\cventry{Afstudeerstage Mechatronica \textmd{\color{textgray}(cijfer 8/10)}}
+        {feb 2020 -- jun 2020}
+        {AME, Eindhoven}
+        {Mechatronisch ontwerp van een trilplatform voor het handlen van elektronische componenten.}
+        {Siemens NX}
+
+\cventry{Stage PLC- \& SCADA-programmeren \textmd{\color{textgray}(cijfer 9/10)}}
+        {aug 2018 -- jan 2019}
+        {Actemium, Veghel}
+        {\begin{itemize}
+           \item PLC-programmering van industriële waterzuiveringsprocessen volgens de ISA-88-standaard.
+           \item Mens-machine-interfaces (HMI) opgezet en de koppeling tussen HMI en PLC-code gerealiseerd.
+         \end{itemize}}
+        {Allen-Bradley PLC, Rockwell Automation, ISA-88}
+
+% === Nevenactiviteiten ==============================================================================
+\section{Nevenactiviteiten}
+
+\cventry{Team Rembrandts 4481 -- FIRST Robotics Competition}
+        {feb 2017 -- jun 2019}
+        {\normalfont\href{https://teamrembrandts.com/}{teamrembrandts.com}}
+        {\begin{itemize}
+           \item Verantwoordelijk voor de robotsoftware in het seizoen 2018; nieuwe studenten begeleid in 2019.
+           \item 2019: \textbf{wereldkampioen} en Quality Award (World Championship, Detroit);
+                 Excellence in Engineering en Safety Award (San Diego Regional).
+           \item 2018: Regional Winners en Gracious Professionalism Award (Orlando Regional).
+         \end{itemize}}
+        {}
+
+\cventry{Agrarische dataverzameling en -analyse}
+        {2018 -- heden}
+        {Eigen project, in samenwerking met een boer}
+        {Goedkope data-acquisitie en -analyse om het gebruik van middelen te minimaliseren en de gewasopbrengst
+         te maximaliseren, met LoRa-netwerken, zelfgebouwde sensoren, PostGIS-databases en het Django-framework.
+         Momenteel bouw ik een autonome mobiele robot die met RTK-GPS over landbouwgrond navigeert om de pH en
+         bodemvochtigheid te meten.}
+        {}
+
+\end{document}
