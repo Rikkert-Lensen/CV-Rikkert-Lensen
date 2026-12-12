@@ -1,19 +1,37 @@
-# MaterialCV
+# CV – Rikkert Lensen
 
-![Material CV preview](https://raw.githubusercontent.com/amng/MaterialCv/master/images/preview.PNG)
+Mechatronics & Robotics Engineer · MSc Systems and Control (TU/e)
 
-Description: This latex template design was based on the Google Material Design for the new Android 5.0 L version, using the font Roboto from Android.
+**[Download the PDF](CV-Rikkert-Lensen.pdf)**
 
-In order to replace the main image with a profile picture for example, just replace the pic.png file in the images folder with another with the same resolution  or ratio (2048x600/1024x300/etc...).
+<p align="center">
+  <a href="CV-Rikkert-Lensen.pdf"><img src="preview/page-1.png" width="49%" alt="CV page 1"></a>
+  <a href="CV-Rikkert-Lensen.pdf"><img src="preview/page-2.png" width="49%" alt="CV page 2"></a>
+</p>
 
-The compilation should be made using XeTeX.
-In order to make it easier to edit each of the sections, all the sections were separated into individual .tex files.
+## About this repository
 
-Aknowledgements:
+The CV is written in LaTeX and compiled with XeLaTeX.
 
-The font used was the font Roboto used in Android: [Roboto Font](http://developer.android.com/design/style/typography.html)
+| File | What it is |
+| --- | --- |
+| `cv-professional.tex` | Main CV (the version shown above) |
+| `cv.tex` + `info_*.tex` | Earlier design, based on the MaterialCV template |
+| `CV-Rikkert-Lensen.pdf`, `preview/` | Built PDF and page images shown in this README |
+| `update-preview.ps1` | Rebuilds the PDF and refreshes the preview images |
 
-Used the elegant font iconset for icons (colors were changed acording to the color of the separator): [Elegant font](http://www.flaticon.com/packs/elegant-font)
+### Building
 
+Requires a TeX distribution with XeLaTeX and `latexmk` (e.g. MiKTeX) and the `roboto` and
+`fontawesome5` packages.
 
-Author: [Artur Gomes](http://paginas.fe.up.pt/~ei09102/)
+```powershell
+latexmk                # builds both versions into build/
+.\update-preview.ps1   # rebuilds the main CV and refreshes the PDF + images in this README
+```
+
+## Credits
+
+The earlier design (`cv.tex`) is based on [MaterialCV](https://github.com/amng/MaterialCv) by
+Artur Gomes (MIT License, see `LICENSE.txt`). Icons in `images/green/` are from the
+[Elegant Font](http://www.flaticon.com/packs/elegant-font) icon set.

@@ -1,0 +1,235 @@
+%!TEX program = xelatex
+%========================================================================================================
+% Professional CV layout (alternative to cv.tex).
+% Self-contained: all content is in this file. Compile with XeLaTeX: latexmk cv-professional.tex
+%========================================================================================================
+
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=1.4cm,bottom=1.5cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+
+% --- Colours ---------------------------------------------------------------------------------------
+\definecolor{accent}   {RGB}{031,058,095}   % dark navy
+\definecolor{textgray} {RGB}{090,090,090}
+\definecolor{rulegray} {RGB}{190,190,190}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent,
+            pdftitle={CV Rikkert Lensen}, pdfauthor={Rikkert Lensen}}
+
+% --- Font (Roboto from the TeX "roboto" package) ------------------------------------------------------
+\setmainfont{Roboto}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+
+% --- Layout ----------------------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\titleformat{\section}
+  {\large\bfseries\color{accent}\addfontfeatures{LetterSpace=6}}
+  {}{0pt}{\MakeUppercase}
+  [\vspace{-4pt}{\color{rulegray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, parsep=0pt, topsep=2pt,
+                  label={\textcolor{accent}{\small\textbullet}}}
+
+% --- Entry macros ----------------------------------------------------------------------------------
+% \cventry{title}{dates}{organisation, place}{body (text or itemize)}{tools / keywords}
+\newcommand{\cventry}[5]{%
+  \par\noindent\begin{minipage}{\linewidth}% keeps an entry on one page
+  \textbf{#1}\hfill{\small\color{textgray}#2}\par
+  {\small\itshape\color{textgray}#3}\par
+  \if\relax\detokenize{#4}\relax\else{\small #4}\par\fi
+  \if\relax\detokenize{#5}\relax\else
+    {\small\color{accent}\faTools\enspace}{\small\color{textgray}#5}\par
+  \fi
+  \end{minipage}\par
+  \vspace{7pt}%
+}
+
+% Skills row
+\newcommand{\skill}[2]{\textbf{\color{accent}#1} & #2 \\}
+
+\begin{document}
+
+% === Header =========================================================================================
+\begin{minipage}[c]{0.76\textwidth}
+  {\fontsize{28}{32}\selectfont\bfseries\color{accent}Rikkert Lensen}\par
+  \vspace{4pt}
+  {\large\color{textgray}Mechatronics \& Robotics Engineer}\par
+  \vspace{10pt}
+  \small
+  \renewcommand{\arraystretch}{1.3}%
+  \begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+    \textcolor{accent}{\faPhone}\enspace +31 643219246 &
+    \textcolor{accent}{\faEnvelope}\enspace \href{mailto:rikkertl98@gmail.com}{rikkertl98@gmail.com} \\
+    \textcolor{accent}{\faLinkedin}\enspace \href{https://www.linkedin.com/in/rikkert-lensen/}{linkedin.com/in/rikkert-lensen} &
+    \textcolor{accent}{\faMapMarker*}\enspace 's-Hertogenbosch, Netherlands
+  \end{tabular}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.22\textwidth}
+  \raggedleft
+  % images/pic.png is a 2048x600 px strip; trim (1 px = 1 bp here) keeps only the round photo
+  \includegraphics[height=3.1cm, trim=1520 80 55 47, clip]{images/pic}
+\end{minipage}
+
+% === Summary ========================================================================================
+\section{Summary}
+I am a mechatronics and robotics engineer with a Bachelor of Science in Mechatronics and a Master's
+degree in Systems and Control. I enjoy working where software, mechanics and electronics come
+together, and I like to look at the system as a whole.
+
+\vspace{4pt}
+I like to be involved in a project from the very start: defining the needs, requirements and
+constraints, and then translating them into a robust solution. From idea through prototype to
+real-world use, working together with other disciplines.
+
+% === Experience =====================================================================================
+\section{Experience}
+
+\cventry{Software Engineer Robotics}
+        {Oct 2024 -- Present}
+        {VDL ETG Projects / VDL CropTeq, Eindhoven}
+        {}
+        {ROS, Python, C++}
+
+\cventry{R\&D Engineer Robotics}
+        {Dec 2023 -- Oct 2024}
+        {Greefa, Tricht}
+        {\begin{itemize}
+           \item Designed and implemented new robotic systems for fruit handling.
+           \item Optimised 3D stereo vision systems.
+           \item Adapted machine motion sequences in PLC software.
+           \item Created CAD designs for new automation systems.
+         \end{itemize}}
+        {C++, Lenze PLC, Autodesk Inventor 2021}
+
+\cventry{Python Programmer}
+        {Mar 2021 -- Dec 2021}
+        {MTA B.V., Helmond}
+        {Developed a discrete-event simulation tool used to optimise internal production and logistics processes.}
+        {Python, Plotly Dash}
+
+\cventry{Cobot Automation Project}
+        {May 2019 -- Feb 2020}
+        {De Ridder THO, Best}
+        {\begin{itemize}
+           \item Automated loading and unloading of CNC milling machines with a Techman cobot.
+           \item Developed the operator GUI and set up Modbus communication between the cobot and a Mitsubishi PLC.
+           \item Programmed robot trajectories and GUI interactions.
+         \end{itemize}}
+        {PLC, Melsoft GX Works, TMflow}
+
+\cventry{SCADA Engineer}
+        {Jul 2018 -- Aug 2018}
+        {Actemium, Veghel}
+        {Designed human--machine interfaces (HMI) for industrial processes.}
+        {Allen-Bradley PLC, Rockwell Automation}
+
+% === Skills =========================================================================================
+\section{Skills}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}X@{}}
+  \skill{Programming}{C++, Python, ROS}
+  \skill{Robotics \& vision}{3D stereo vision, point-cloud processing (Open3D, OctoMap), cobot programming (Techman \mbox{TMflow})}
+  \skill{Industrial automation}{PLC (Allen-Bradley, Lenze, Mitsubishi), SCADA / HMI, Modbus, ISA-88}
+  \skill{Mechanical design}{Autodesk Inventor, Siemens NX}
+  \skill{Data \& web}{Plotly Dash, Django, PostGIS, LoRa}
+\end{tabularx}}
+
+% === Education ======================================================================================
+\section{Education}
+
+\cventry{MSc Systems and Control}
+        {2021 -- 2023}
+        {Eindhoven University of Technology (TU/e), Eindhoven}
+        {Modelling, system analysis and control design for complex high-tech systems.}
+        {}
+
+\cventry{Pre-Master Systems and Control}
+        {2020 -- 2021}
+        {Eindhoven University of Technology (TU/e), Eindhoven}
+        {Bridging programme in mathematics, linear algebra and system dynamics.}
+        {}
+
+\cventry{BSc Mechatronics}
+        {2016 -- 2020}
+        {Fontys University of Applied Sciences, Eindhoven}
+        {Integrating mechanical, electrical and software engineering. Engineering minor: Computer Vision \&
+         Image Processing, Drivetrain Analysis, Mechanical Vibrations, System Identification, Lean Manufacturing.}
+        {}
+
+\cventry{HAVO}
+        {2011 -- 2016}
+        {Sint-Janslyceum, 's-Hertogenbosch}
+        {Profile: Nature \& Technology, with Computer Science and Economics.}
+        {}
+
+% === Research & internships =========================================================================
+\section{Research \& Internships}
+
+\cventry{Research Internship -- OctoMap Alignment \textmd{\color{textgray}(grade 9/10)}}
+        {Sep 2022 -- Nov 2023}
+        {Existential Robotics Laboratory, University of California San Diego, USA
+         \quad\normalfont\href{https://existentialrobotics.org/}{existentialrobotics.org}}
+        {\begin{itemize}
+           \item Map alignment for localisation and mapping in robotics: robustly estimating the rigid
+                 transformation between misaligned point-cloud maps from LiDAR scanners or RGB-D cameras.
+           \item Implemented a multi-resolution approach combining a 3D octree framework with global
+                 optimisation based on graduated non-convexity.
+           \item Robustly rejected incorrectly matched keypoint pairs and mitigated the non-convex nature
+                 of the 3D alignment problem.
+         \end{itemize}}
+        {C++, ROS, Open3D, OctoMap}
+
+\cventry{Mechatronic Engineering Internship \textmd{\color{textgray}(grade 8/10)}}
+        {Feb 2020 -- Jun 2020}
+        {AME, Eindhoven}
+        {Mechatronic design of a vibrating platform for electronic component handling.}
+        {Siemens NX}
+
+\cventry{PLC \& SCADA Programming Internship \textmd{\color{textgray}(grade 9/10)}}
+        {Aug 2018 -- Jan 2019}
+        {Actemium, Veghel}
+        {\begin{itemize}
+           \item PLC programming of industrial water treatment processes according to the ISA-88 standard.
+           \item Set up human--machine interfaces (HMI) and the integration between HMI and PLC code.
+         \end{itemize}}
+        {Allen-Bradley PLC, Rockwell Automation, ISA-88}
+
+% === Activities =====================================================================================
+\section{Extracurricular Activities}
+
+\cventry{Team Rembrandts 4481 -- FIRST Robotics Competition}
+        {Feb 2017 -- Jun 2019}
+        {\normalfont\href{https://teamrembrandts.com/}{teamrembrandts.com}}
+        {\begin{itemize}
+           \item Responsible for the robot software in the 2018 season; mentored new students in 2019.
+           \item 2019: \textbf{World Champion} and Quality Award (World Championship, Detroit);
+                 Excellence in Engineering and Safety Award (San Diego Regional).
+           \item 2018: Regional Winners and Gracious Professionalism Award (Orlando Regional).
+         \end{itemize}}
+        {}
+
+\cventry{Agricultural Data Collection and Analysis}
+        {2018 -- Present}
+        {Personal project, in collaboration with a farmer}
+        {Low-cost data acquisition and analysis to minimise resource use while maximising crop yield,
+         using LoRa networks, DIY sensors, PostGIS databases and the Django framework.}
+        {}
+
+\end{document}
