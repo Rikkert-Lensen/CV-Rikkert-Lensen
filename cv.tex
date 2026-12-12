@@ -48,15 +48,21 @@
   BoldItalicFont = *-BoldItalic
 ]
 
+%Profile photo pinned to the top-right corner, sized to fit above the Contacts bar.
+%images/pic.png is a 2048x600 px strip with the round photo on the right; trim
+%cuts away the empty area so only the circle (plus a small margin) is placed. XeTeX reads the PNG at 72 dpi, so 1 px = 1 bp.
 \backgroundsetup{
 scale=1,
 color=black,
 opacity=1,
-placement=top,
 angle=0,
+position={current page.north east},
+anchor={},
+nodeanchor={north east},
+hshift=-0.8cm,
+vshift=-0.35cm,
 contents={%
-\hspace*{5cm} 
-  \includegraphics[scale=0.27]{images/pic}
+  \includegraphics[height=3cm, trim=1520 80 55 47, clip]{images/pic}%
   }%
 }
 \begin{document}
@@ -73,6 +79,9 @@ contents={%
 
 	%include contacts information
 	\input{info_contacts}
+
+	%include summary
+	\input{info_summary}
 	
 	%include experience information
 	\input{info_experience}
