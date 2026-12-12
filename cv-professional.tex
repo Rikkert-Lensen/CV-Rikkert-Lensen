@@ -42,6 +42,11 @@
   [\vspace{-4pt}{\color{rulegray}\titlerule[0.6pt]}]
 \titlespacing*{\section}{0pt}{11pt}{6pt}
 
+% Never leave a section heading alone at the bottom of a page
+\usepackage{needspace}
+\let\oldsection\section
+\renewcommand{\section}{\needspace{7\baselineskip}\oldsection}
+
 \setlist[itemize]{leftmargin=1.1em, itemsep=1pt, parsep=0pt, topsep=2pt,
                   label={\textcolor{accent}{\small\textbullet}}}
 
@@ -77,9 +82,7 @@
     \textcolor{accent}{\faEnvelope}\enspace \href{mailto:rikkertl98@gmail.com}{rikkertl98@gmail.com} \\
     \textcolor{accent}{\faLinkedin}\enspace \href{https://www.linkedin.com/in/rikkert-lensen/}{linkedin.com/in/rikkert-lensen} &
     \textcolor{accent}{\faMapMarker*}\enspace 's-Hertogenbosch, Netherlands \\
-    \textcolor{accent}{\faUser}\enspace 28 years old &
-    \textcolor{accent}{\faCar}\enspace Driving licence B \\
-    \multicolumn{2}{@{}l@{}}{\textcolor{accent}{\faLightbulb}\enspace Interests: tinkering with GPS, LoRa and databases}
+    \textcolor{accent}{\faCar}\enspace Driving licence B &
   \end{tabular}
 \end{minipage}%
 \hfill
@@ -91,14 +94,20 @@
 
 % === Summary ========================================================================================
 \section{Summary}
-I am a mechatronics and robotics engineer with a Bachelor of Science in Mechatronics and a Master's
-degree in Systems and Control. I enjoy working where software, mechanics and electronics come
-together, and I like to look at the system as a whole.
+Mechatronics and Robotics Engineer with a BSc in Mechatronics and an MSc in Systems and Control.
+Systems-oriented and pragmatic, with an interest in the interaction between software, mechanics and electronics.
+I enjoy working from a broad, multidisciplinary perspective while also developing deeper technical
+knowledge in areas of particular interest.
 
 \vspace{4pt}
-I like to be involved in a project from the very start: defining the needs, requirements and
-constraints, and then translating them into a robust solution. From idea through prototype to
-real-world use, working together with other disciplines.
+Experienced across the full project lifecycle, from identifying needs and defining requirements to
+developing, prototyping and implementing robust solutions in practice. Enjoy working with different
+engineering disciplines to develop solutions that consider the system as a whole.
+
+\vspace{4pt}
+Clear communicator and confident presenter, comfortable working with both technical and non-technical
+stakeholders. Able to understand different perspectives across engineering, business and sales, and
+translate these into practical solutions that meet project objectives.
 
 % === Experience =====================================================================================
 \section{Experience}
@@ -106,27 +115,46 @@ real-world use, working together with other disciplines.
 \cventry{Robotics Engineer}
         {Oct 2024 -- Present}
         {VDL ETG Projects / VDL CropTeq, Eindhoven}
-        {}
-        {ROS, Python, C++}
+        {Developing robotic systems from initial concept to practical application in a multidisciplinary,
+         start-up-like environment. Involved in both overall system development and specific technical
+         challenges across software, mechanics and electronics.
+         \begin{itemize}
+           \item \textbf{Autonomous mobile platform:} Developed the PLC and ROS~2 software from initial concept to
+                 finished product. Contributed to system architecture, mechanical and electrical design, and
+                 component selection. Responsible for sensor integration, system testing and iterative
+                 improvements towards a reliable, functional platform, now in use in several industrial greenhouses
+                 in the Netherlands.
+           \item \textbf{Autonomous leaf-cutting robot:} Developed the visual servoing that uses the output of an AI-based
+                 leaf detector to guide a SCARA cobot accurately towards the target cutting position in cucumber
+                 greenhouses. Integrated vision, robot and cutting tool, and tested the system in the greenhouse.
+           \item \textbf{Beyond technical development:} Contribute to a broad range of activities, including technical presentations, customer interaction, project planning, logistics and
+                 sales. Act as a connector between specialists and stakeholders, helping keep
+                 solutions focused on what is actually needed and avoiding over-engineering.
+         \end{itemize}}
+        {ROS~2, Python, C++, Sigmatek PLC}
 
-\cventry{R\&D Engineer Robotics}
+\cventry{R\&D Robotics Engineer}
         {Dec 2023 -- Oct 2024}
         {Greefa, Tricht}
-        {\begin{itemize}
-           \item Designed and implemented new robotic systems for fruit handling.
-           \item Optimised 3D stereo vision systems.
-           \item Adapted machine motion sequences in PLC software.
-           \item Created CAD designs for new automation systems.
+        {Worked within the R\&D department in a dual role covering both mechanical design and software
+         development for robotic fruit-handling systems.
+         \begin{itemize}
+           \item \textbf{Mechanical design:} Designed and developed robotic solutions for fruit handling,
+                 including a custom tilting end effector for a delta robot. The design enabled the robot to
+                 pick and place avocados manipulating their orientation.
+           \item \textbf{Software development:} Developed PLC software for the control logic of an apple packing
+                 machine as part of the R\&D software team. Also developed C++ software to calculate depth maps
+                 from disparity data for a custom stereo camera setup.
          \end{itemize}}
-        {C++, Lenze PLC, Autodesk Inventor 2021}
+        {C++, Lenze PLC, Autodesk Inventor}
 
-\cventry{Python Programmer}
+\cventry{Python Programmer \textmd{\color{textgray}(student job)}}
         {Mar 2021 -- Dec 2021}
         {MTA B.V., Helmond}
         {Developed a discrete-event simulation tool used to optimise internal production and logistics processes.}
         {Python, Plotly Dash}
 
-\cventry{Cobot Automation Project}
+\cventry{Cobot Automation Project \textmd{\color{textgray}(student job)}}
         {May 2019 -- Feb 2020}
         {De Ridder THO, Best}
         {\begin{itemize}
@@ -136,7 +164,7 @@ real-world use, working together with other disciplines.
          \end{itemize}}
         {PLC, Melsoft GX Works, TMflow}
 
-\cventry{SCADA Engineer}
+\cventry{SCADA Engineer \textmd{\color{textgray}(student job)}}
         {Jul 2018 -- Aug 2018}
         {Actemium, Veghel}
         {Designed human--machine interfaces (HMI) for industrial processes.}
@@ -146,12 +174,13 @@ real-world use, working together with other disciplines.
 \section{Skills}
 {\small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{@{}p{3.6cm}X@{}}
-  \skill{Programming}{C++, Python, ROS}
-  \skill{Robotics \& vision}{3D stereo vision, point-cloud processing (Open3D, OctoMap), cobot programming (Techman \mbox{TMflow})}
-  \skill{Industrial automation}{PLC (Allen-Bradley, Lenze, Mitsubishi), SCADA / HMI, Modbus, ISA-88}
-  \skill{Mechanical design}{Autodesk Inventor, Siemens NX}
-  \skill{Data \& web}{Plotly Dash, Django, PostGIS, LoRa}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+  \skill{Programming}{C++, Python, ROS~2, Git}
+  \skill{Robotics \& vision}{Autonomous mobile platforms, sensor integration, visual servoing, AI object detection,
+                             3D stereo vision, point-cloud processing (PCL, Open3D, OctoMap)}
+  \skill{Industrial automation}{PLC (Sigmatek, Allen-Bradley, Lenze, Mitsubishi), SCADA / HMI, Modbus, \mbox{CANopen motor integration}, ISA-88}
+  \skill{Mechanical design}{Autodesk Inventor, Siemens NX, Solidworks}
+  \skill{Soft skills}{Presenting, keeping a team together, connecting specialists and stakeholders}
   \skill{Languages}{Dutch (native), English (fluent)}
 \end{tabularx}}
 
@@ -177,14 +206,16 @@ real-world use, working together with other disciplines.
          Image Processing, Drivetrain Analysis, Mechanical Vibrations, System Identification, Lean Manufacturing.}
         {}
 
-\cventry{HAVO}
-        {2011 -- 2016}
-        {Sint-Janslyceum, 's-Hertogenbosch}
-        {Profile: Nature \& Technology, with Computer Science and Economics.}
-        {}
-
 % === Research & internships =========================================================================
 \section{Research \& Internships}
+
+\cventry{Master Thesis -- Point Cloud Registration \textmd{\color{textgray}(grade 8/10)}}
+        {Dec 2023}
+        {Eindhoven University of Technology (TU/e), Dynamics and Control, in collaboration with UC San Diego}
+        {\href{https://pure.tue.nl/ws/files/317775689/1624814-the-role-of-semantically-informed-data-association-in-point-cloud-registration.pdf}{\textit{The Role of Semantically Informed Data Association in Point Cloud Registration}}.
+         Semantic keypoint filtering cut computational cost without degrading data association,
+         and a semantic consistency test improved it.}
+        {}
 
 \cventry{Research Internship -- OctoMap Alignment \textmd{\color{textgray}(grade 9/10)}}
         {Sep 2022 -- Nov 2023}
@@ -193,10 +224,8 @@ real-world use, working together with other disciplines.
         {\begin{itemize}
            \item Map alignment for localisation and mapping in robotics: robustly estimating the rigid
                  transformation between misaligned point-cloud maps from LiDAR scanners or RGB-D cameras.
-           \item Implemented a multi-resolution approach combining a 3D octree framework with global
-                 optimisation based on graduated non-convexity.
-           \item Robustly rejected incorrectly matched keypoint pairs and mitigated the non-convex nature
-                 of the 3D alignment problem.
+           \item Implemented a multi-resolution approach combining a 3D octree with global optimisation based on
+                 graduated non-convexity, robustly rejecting incorrectly matched keypoint pairs.
          \end{itemize}}
         {C++, ROS, Open3D, OctoMap}
 
@@ -233,7 +262,8 @@ real-world use, working together with other disciplines.
         {2018 -- Present}
         {Personal project, in collaboration with a farmer}
         {Low-cost data acquisition and analysis to minimise resource use while maximising crop yield,
-         using LoRa networks, DIY sensors, PostGIS databases and the Django framework.}
+         using LoRa networks, DIY sensors, PostGIS databases and the Django framework. Currently building an
+         autonomous mobile robot that navigates farmland with RTK GPS to sample soil pH and moisture.}
         {}
 
 \end{document}

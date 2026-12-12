@@ -3,8 +3,8 @@
 \hspace*{7pt}
 \begin{tabular}{  p{\dimexpr 0.97\linewidth-2\tabcolsep} }
   	{\normalsize #1}
-\end{tabular}
-\vspace*{10pt}
+\end{tabular}\par
+\vspace{10pt}
 }
 
 \newcommand{\InternshipEntry}[6]{
@@ -14,8 +14,8 @@
   	& \small #4\\
   	&{\small \textcolor{materialBlue}{#5}}\\
         &{\small \textcolor{textLightGray}{#6}}
-\end{tabular}
-\vspace*{10pt}
+\end{tabular}\par
+\vspace{10pt}
 }
 
 \LARGE
@@ -26,6 +26,13 @@
 \large
 \vspace*{10pt}
 
+\InternshipEntry{Dec 2023\textcolor{white}}% hides the dash: no end date
+                {}
+                {Master Thesis: Point Cloud Registration \textit{(Grade: 8)}}
+                {\href{https://pure.tue.nl/ws/files/317775689/1624814-the-role-of-semantically-informed-data-association-in-point-cloud-registration.pdf}{\textit{The Role of Semantically Informed Data Association in Point Cloud Registration}}. Master graduation thesis in the Dynamics and Control group, in collaboration with UC San Diego. Showed that semantic keypoint filtering reduces computational cost without significantly degrading data association, and that a semantic consistency test improves it.}
+                {}
+                {Eindhoven University of Technology, in collaboration with UC San Diego}
+
 \InternshipEntry{Sep 2022}
                 {Nov 2023}
                 {OctoMap Alignment at Existential Robotics Laboratory \textit{(Grade: 9)}}
@@ -35,14 +42,14 @@
                 
                 \href{https://existentialrobotics.org/}{existentialrobotics.org}}
                 {C++, ROS, Open3D, OtcoMap}
-                {University of California San Diego, United States of America}\\
+                {University of California San Diego, United States of America}
 
 \InternshipEntry{Feb 2020}
                 {Jun 2020}
                 {Mechatronic Engineering \textit{(Grade: 8)}}
                 {Mechatonic design of vibrating platform used for electronic component handling.}
                 {Siemens NX}
-                {AME, Esp 119, 5633 AA Eindhoven}\\
+                {AME, Esp 119, 5633 AA Eindhoven}
 
 \InternshipEntry{Aug 2018}
                 {Jan 2019}
@@ -50,4 +57,4 @@
                 {PLC programming of processes for industrial water treatment plant according to ISA-88 standard. Setting up human-machine interfaces (HMI) and setting up interconnections between HMI and PLC code.}
                 {Allen-Bradley PLC, Rockwell Automation, ISA-88}
                 {Actemium, Eisenhowerweg 39, 5466 AB Veghel }
-\vspace*{10pt}
+\vspace{10pt}
