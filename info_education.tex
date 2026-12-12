@@ -1,0 +1,59 @@
+%!TEX root = cv.tex
+
+%%Command used in order to make each entry cleaner
+\newcommand{\EducationEntry}[5]{
+\begin{tabular}{  p{\dimexpr 0.24\linewidth-2\tabcolsep} 
+                   p{\dimexpr 0.65\linewidth-2\tabcolsep}}
+  \textbf{\textcolor{materialBlueDark}{#1-}}\textbf{\textcolor{materialBlue}{#2}}\hspace{20pt} & \textbf{#3}\\
+  	& \small #4\\
+  	&{\small \textcolor{textLightGray}{#5}}
+\end{tabular}
+\vspace*{10pt}
+}
+
+\LARGE
+\noindent\colorbox{materialBlue}
+{\parbox[c][25pt][c]{\textwidth}{\hspace{15pt}\textcolor{white}{Education}}} %%Contacts separator
+
+%%Contact Information
+\large
+\vspace*{10pt}
+%Add new or alter education entries in this section by using the examples below
+%\EducationEntry{starting year}{final year}{Type of studies}{Studies description if applicable}{Place of studies}
+\EducationEntry{2021}
+                {2023}
+                {Master Systems and Control}
+                {The Systems and Control Master's Program at Eindhoven University of Technology (TU/e) equips students with expertise in modeling and controlling complex technical systems and processes. The curriculum includes core courses that cover theoretical and mathematical fundamentals of modeling, system analysis, and control design, which can be applied to existing and future high-tech systems. Specialization courses and electives are also available, allowing students to focus on their preferred application technologies and gain in-depth knowledge in those areas.}
+                {Eindhoven University of Technology, 5612 AZ Eindhoven}\\
+
+\EducationEntry{2020}
+                {2021}
+                {Pre-Master Systems and Control}
+                {The Pre-Master's Program at Eindhoven University of Technology (TU/e) is designed to prepare students for the Systems and Control Master's Program. It is an intensive academic program that covers essential mathematical and theoretical concepts necessary for success in the Master's Program. The curriculum focuses on providing students with the foundational knowledge of mathematics and engineering needed to understand the more advanced courses in the Master's Program. The courses cover topics such as calculus, linear algebra, and system dynamics. It is an excellent opportunity for students who need to refresh their knowledge or for those who come from different educational backgrounds and want to develop the necessary foundational skills for the Master's Program.}
+                {Eindhoven University of Technology, 5612 AZ Eindhoven}\\
+
+\vspace*{45pt}
+
+\EducationEntry{2016}
+                {2020}
+                {Mechatronics, Bachelor of Science}
+                {Mechatronics engineering is a field that integrates mechanical, software, and electrical engineering principles to design and develop complex systems. As a mechatronic engineer, you possess a diverse skill set that enables you to work effectively in a variety of team dynamics.
+                
+                Engineering Minor Courses:
+                \begin{itemize}
+                    \itemsep-0.5em 
+                    \item Computer Vision \& Image Processing
+                    \item Drivetrain Analysis
+                    \item Mechanical Vibrations
+                    \item System Identification
+                    \item Lean Manufacturing
+                \end{itemize}}
+                {Fontys University of Applied Sciences, De Rondom, 5612 AP Eindhoven}\\
+
+\EducationEntry{2011}
+                {2016}
+                {HAVO}
+                {Profile: Natuur \& Techniek + Informatica + Economie}
+                {Sint-Janslyceum, Sweelinckplein 3, 5216 EG 's-Hertogenbosch}\\
+
+\vspace*{45pt}

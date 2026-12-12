@@ -1,0 +1,60 @@
+%!TEX root = cv.tex
+
+%%Command used in order to make each entry cleaner
+
+\newcommand{\ExperienceEntry}[6]{
+\begin{tabular}{  p{\dimexpr 0.24\linewidth-2\tabcolsep} 
+                   p{\dimexpr 0.65\linewidth-2\tabcolsep}}
+  \textbf{\textcolor{materialRedDark}{#1-}}\textbf{\textcolor{materialRed}{#2}}\hspace{15pt} & \textbf{#3}\\
+  	&\small #4\\
+  	&{\small \textcolor{materialBlue}{#5}}\\
+        &{\small \textcolor{textLightGray}{#6}}
+\end{tabular}
+\vspace*{10pt}
+}
+
+\LARGE
+\noindent\colorbox{materialRed}
+{\parbox[c][25pt][c]{\textwidth}{\hspace{15pt}\textcolor{white}{Experience}}} %%Contacts separator
+
+%%Contact Information
+\large
+\vspace*{10pt}
+%Add new or alter education entries in this section by using the examples below
+%\ExperienceEntry{starting year}{final year}{Position}{position description if applicable}{Place}\\
+\ExperienceEntry{Oct 2024}
+                {Now}
+                {Software Engineer Robotics}
+                {}
+                {ROS, Python, C++}
+                {VDL ETG Projects / VDL CropTeq, Wekkerstraat 1, 5652 AN Eindhoven}
+                
+\ExperienceEntry{Dec 2023}
+                {Oct 2024}
+                {R\&D Engineer Robotics}
+                {Responsible for designing and implementing new robotic systems for fruit handling. Optimizing 3D stereo vision systems, editing machine movements using PLC, and making CAD designs for new automation systems.}
+                {C++, Lenze PLC, Inventor 2021}
+                {Greefa, Langstraat 12, 4196 JB Tricht}
+
+\ExperienceEntry{Mar 2021}
+                {Dec 2021}
+                {Python Programmer}
+                {Development of discrete event simulation tool, which is used for optimizing internal production and logistic processes.}
+                {Python, Plotly Dash}
+                {MTA B.V., Maisdijk 12, 5704 RM Helmond}
+
+\ExperienceEntry{May 2019}
+                {Feb 2020}
+                {Cobot Automation Project}
+                {Automating loading and unloading of CNC milling machines using Techman Cobot. Development of graphical user interface (GUI) and setting up Modbus connetion between cobot and Mitsubishi PCL. Programming robot trajectories and GUI interactions.}
+                {PLC, Melsoft GX works, TMflow}
+                {De Ridder THO, I.B.C-Weg 10, 5683 PK Best}
+                
+\ExperienceEntry{Jul 2018}
+                {Aug 2018}
+                {SCADA Engineer}
+                {Design human-machine interfaces for industrial processes.}
+                {Allen-Bradley PLC, Rockwell Automation}
+                {Actemium, Eisenhowerweg 39, 5466 AB Veghel}
+
+\vspace*{5pt}

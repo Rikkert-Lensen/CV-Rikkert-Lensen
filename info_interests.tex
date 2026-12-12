@@ -1,0 +1,53 @@
+%!TEX root = cv.tex
+\newcommand{\textBox}[1]{
+\hspace*{7pt}
+\begin{tabular}{  p{\dimexpr 0.97\linewidth-2\tabcolsep} }
+  	{\normalsize #1}
+\end{tabular}
+\vspace*{10pt}
+}
+
+\newcommand{\InternshipEntry}[6]{
+\begin{tabular}{  p{\dimexpr 0.24\linewidth-2\tabcolsep} 
+                   p{\dimexpr 0.65\linewidth-2\tabcolsep}}
+  \textbf{\textcolor{materialYellowDark}{#1-}}\textbf{\textcolor{materialYellow}{#2}}\hspace{20pt} & \textbf{#3}\\
+  	& \small #4\\
+  	&{\small \textcolor{materialBlue}{#5}}\\
+        &{\small \textcolor{textLightGray}{#6}}
+\end{tabular}
+\vspace*{10pt}
+}
+
+\LARGE
+\noindent\colorbox{materialYellow}
+{\parbox[c][25pt][c]{\textwidth}{\hspace{15pt}\textcolor{white}{Internships}}} %%Contacts separator
+
+%%Contact Information
+\large
+\vspace*{10pt}
+
+\InternshipEntry{Sep 2022}
+                {Nov 2023}
+                {OctoMap Alignment at Existential Robotics Laboratory \textit{(Grade: 9)}}
+                {Internship at the Existential Robotics Laboratory at the University of California San Diego. Collaborating on the topic of map alignment, in the context of the localization and mapping problem in robotics.
+                
+                Specifically, exploring how to robustly find the rigid transformation between two separately generated and misaligned point cloud-based maps obtained by LIDAR scanners or RGBD cameras. Implemented a multi-resolution-based approach using both a 3D octree framework and a global optimization method based on graduated nonconvexity. Resulting in the robust removal of incorrectly matched keypoint pairs between maps and, moreover, alleviating the nonconvex nature of the 3D alignment problem.
+                
+                \href{https://existentialrobotics.org/}{existentialrobotics.org}}
+                {C++, ROS, Open3D, OtcoMap}
+                {University of California San Diego, United States of America}\\
+
+\InternshipEntry{Feb 2020}
+                {Jun 2020}
+                {Mechatronic Engineering \textit{(Grade: 8)}}
+                {Mechatonic design of vibrating platform used for electronic component handling.}
+                {Siemens NX}
+                {AME, Esp 119, 5633 AA Eindhoven}\\
+
+\InternshipEntry{Aug 2018}
+                {Jan 2019}
+                {PLC \& SCADA Programmer \textit{(Grade: 9)}}
+                {PLC programming of processes for industrial water treatment plant according to ISA-88 standard. Setting up human-machine interfaces (HMI) and setting up interconnections between HMI and PLC code.}
+                {Allen-Bradley PLC, Rockwell Automation, ISA-88}
+                {Actemium, Eisenhowerweg 39, 5466 AB Veghel }
+\vspace*{10pt}
